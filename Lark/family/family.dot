@@ -1,0 +1,5 @@
+digraph{
+ A->B [label="father", color=blue]
+ C->B [label="mother", color=red]
+ D->A [label="mother", color=red]
+}

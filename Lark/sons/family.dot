@@ -1,0 +1,8 @@
+digraph {
+  Joao -> Maria
+  Joao -> Pedro
+  Maria -> Ana
+  Pedro -> Lucas
+  Joao -> Eduarda
+  Cassio -> Eduarda
+}

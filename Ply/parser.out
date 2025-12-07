@@ -1,0 +1,233 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> progs
+Rule 1     progs -> prog progs
+Rule 2     progs -> prog
+Rule 3     prog -> simb DOTS oper OPAR list CPAR
+Rule 4     oper -> ALL
+Rule 5     oper -> ONEF
+Rule 6     oper -> MOREF
+Rule 7     list -> comp
+Rule 8     list -> list COM comp
+Rule 9     comp -> NAME
+Rule 10    comp -> OPT OPAR NAME CPAR
+Rule 11    simb -> NAME
+
+Terminals, with rules where they appear
+
+ALL                  : 4
+COM                  : 8
+CPAR                 : 3 10
+DOTS                 : 3
+MOREF                : 6
+NAME                 : 9 10 11
+ONEF                 : 5
+OPAR                 : 3 10
+OPT                  : 10
+error                : 
+
+Nonterminals, with rules where they appear
+
+comp                 : 7 8
+list                 : 3 8
+oper                 : 3
+prog                 : 1 2
+progs                : 1 0
+simb                 : 3
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . progs
+    (1) progs -> . prog progs
+    (2) progs -> . prog
+    (3) prog -> . simb DOTS oper OPAR list CPAR
+    (11) simb -> . NAME
+
+    NAME            shift and go to state 4
+
+    progs                          shift and go to state 1
+    prog                           shift and go to state 2
+    simb                           shift and go to state 3
+
+state 1
+
+    (0) S' -> progs .
+
+
+
+state 2
+
+    (1) progs -> prog . progs
+    (2) progs -> prog .
+    (1) progs -> . prog progs
+    (2) progs -> . prog
+    (3) prog -> . simb DOTS oper OPAR list CPAR
+    (11) simb -> . NAME
+
+    $end            reduce using rule 2 (progs -> prog .)
+    NAME            shift and go to state 4
+
+    prog                           shift and go to state 2
+    progs                          shift and go to state 5
+    simb                           shift and go to state 3
+
+state 3
+
+    (3) prog -> simb . DOTS oper OPAR list CPAR
+
+    DOTS            shift and go to state 6
+
+
+state 4
+
+    (11) simb -> NAME .
+
+    DOTS            reduce using rule 11 (simb -> NAME .)
+
+
+state 5
+
+    (1) progs -> prog progs .
+
+    $end            reduce using rule 1 (progs -> prog progs .)
+
+
+state 6
+
+    (3) prog -> simb DOTS . oper OPAR list CPAR
+    (4) oper -> . ALL
+    (5) oper -> . ONEF
+    (6) oper -> . MOREF
+
+    ALL             shift and go to state 8
+    ONEF            shift and go to state 9
+    MOREF           shift and go to state 10
+
+    oper                           shift and go to state 7
+
+state 7
+
+    (3) prog -> simb DOTS oper . OPAR list CPAR
+
+    OPAR            shift and go to state 11
+
+
+state 8
+
+    (4) oper -> ALL .
+
+    OPAR            reduce using rule 4 (oper -> ALL .)
+
+
+state 9
+
+    (5) oper -> ONEF .
+
+    OPAR            reduce using rule 5 (oper -> ONEF .)
+
+
+state 10
+
+    (6) oper -> MOREF .
+
+    OPAR            reduce using rule 6 (oper -> MOREF .)
+
+
+state 11
+
+    (3) prog -> simb DOTS oper OPAR . list CPAR
+    (7) list -> . comp
+    (8) list -> . list COM comp
+    (9) comp -> . NAME
+    (10) comp -> . OPT OPAR NAME CPAR
+
+    NAME            shift and go to state 14
+    OPT             shift and go to state 15
+
+    list                           shift and go to state 12
+    comp                           shift and go to state 13
+
+state 12
+
+    (3) prog -> simb DOTS oper OPAR list . CPAR
+    (8) list -> list . COM comp
+
+    CPAR            shift and go to state 16
+    COM             shift and go to state 17
+
+
+state 13
+
+    (7) list -> comp .
+
+    CPAR            reduce using rule 7 (list -> comp .)
+    COM             reduce using rule 7 (list -> comp .)
+
+
+state 14
+
+    (9) comp -> NAME .
+
+    CPAR            reduce using rule 9 (comp -> NAME .)
+    COM             reduce using rule 9 (comp -> NAME .)
+
+
+state 15
+
+    (10) comp -> OPT . OPAR NAME CPAR
+
+    OPAR            shift and go to state 18
+
+
+state 16
+
+    (3) prog -> simb DOTS oper OPAR list CPAR .
+
+    NAME            reduce using rule 3 (prog -> simb DOTS oper OPAR list CPAR .)
+    $end            reduce using rule 3 (prog -> simb DOTS oper OPAR list CPAR .)
+
+
+state 17
+
+    (8) list -> list COM . comp
+    (9) comp -> . NAME
+    (10) comp -> . OPT OPAR NAME CPAR
+
+    NAME            shift and go to state 14
+    OPT             shift and go to state 15
+
+    comp                           shift and go to state 19
+
+state 18
+
+    (10) comp -> OPT OPAR . NAME CPAR
+
+    NAME            shift and go to state 20
+
+
+state 19
+
+    (8) list -> list COM comp .
+
+    CPAR            reduce using rule 8 (list -> list COM comp .)
+    COM             reduce using rule 8 (list -> list COM comp .)
+
+
+state 20
+
+    (10) comp -> OPT OPAR NAME . CPAR
+
+    CPAR            shift and go to state 21
+
+
+state 21
+
+    (10) comp -> OPT OPAR NAME CPAR .
+
+    CPAR            reduce using rule 10 (comp -> OPT OPAR NAME CPAR .)
+    COM             reduce using rule 10 (comp -> OPT OPAR NAME CPAR .)
+

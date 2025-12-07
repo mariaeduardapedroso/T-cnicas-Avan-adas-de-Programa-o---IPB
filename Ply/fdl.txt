@@ -1,0 +1,4 @@
+Biclycle : all(Frame, Gear, opt(Acessory))
+Gear: one-of(18, 24)
+Acessory: more-of(light, bell)
+Frame: one-of(small, medium, big)

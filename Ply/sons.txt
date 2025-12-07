@@ -1,0 +1,5 @@
+SON(Joao, Maria)
+SON(Joao, Pedro)
+SON(Maria, Ana)
+SON(Pedro, Lucas)
+SON(Joao, Eduarda)
